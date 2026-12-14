@@ -1,0 +1,189 @@
+{
+  "projetos": [
+    {
+      "id": "central",
+      "titulo": "Central de operação",
+      "subtitulo": "O painel do dia a dia de uma imobiliária",
+      "categorias": [
+        "sistemas"
+      ],
+      "status": "no-ar",
+      "ano": "2025–2026",
+      "papel": "Ideia, desenvolvimento e implantação",
+      "demo": "https://orla-demo-cu1.pages.dev/",
+      "capa": "/img/central/1.jpg",
+      "imagens": [
+        "/img/central/1.jpg",
+        "/img/central/2.jpg",
+        "/img/central/3.jpg",
+        "/img/central/4.jpg",
+        "/img/central/5.jpg"
+      ],
+      "resumo": "Tarefas, fila da vez, leads do CRM, calendário, vitrine de imóveis e gerador de artes num só lugar, com perfis e permissões por pessoa.",
+      "problema": "A rotina da equipe ficava espalhada entre CRM, planilhas e grupos de mensagem. Pedido se perdia, ninguém sabia quem era o próximo da fila e as artes dos imóveis eram feitas uma a uma.",
+      "solucao": "Um painel único que cada pessoa abre no começo do dia. A gestão cria perfis e escolhe quais menus cada um vê. Os leads chegam do CRM por API e o painel mostra quem está sem retorno.",
+      "destaques": [
+        "Mural de avisos e fila da vez do atendimento presencial",
+        "Board de tarefas com prioridade, prazos e responsáveis",
+        "Leads do CRM por API, com indicadores de feedback e tempo de resposta",
+        "Calendário da equipe e controle de exclusividades com vencimento",
+        "Vitrine de imóveis, stories e vídeos gerados direto no navegador",
+        "Perfil do dono que cria usuários e libera menus; instalável como app (PWA)"
+      ],
+      "tecnologias": [
+        "JavaScript",
+        "HTML e CSS",
+        "Cloudflare Pages",
+        "Supabase",
+        "API REST",
+        "PWA"
+      ],
+      "resultados": [],
+      "nota": "Demonstração com marca e dados fictícios. Entre com qualquer perfil na tela inicial.",
+      "celular": [],
+      "icone": ""
+    },
+    {
+      "id": "robos",
+      "titulo": "Robôs de atendimento",
+      "subtitulo": "WhatsApp com proprietários e Instagram com IA",
+      "categorias": [
+        "ia"
+      ],
+      "status": "no-ar",
+      "ano": "2026",
+      "papel": "Arquitetura, desenvolvimento e operação",
+      "demo": "https://robos-orla-demo.pages.dev/",
+      "capa": "/img/robos/2.jpg",
+      "imagens": [
+        "/img/robos/1.jpg",
+        "/img/robos/4.jpg",
+        "/img/robos/3.jpg",
+        "/img/robos/2.jpg",
+        "/img/robos/5.jpg"
+      ],
+      "celular": [
+        "/img/robos/m2.jpg",
+        "/img/robos/m1.jpg"
+      ],
+      "resumo": "Dois robôs: um faz campanhas no WhatsApp oficial para atualizar imóveis com os proprietários; o outro lê comentários do Instagram, entende o pedido com IA e prepara a resposta pública e o Direct.",
+      "problema": "Manter a carteira atualizada exigia ligar para centenas de proprietários. No Instagram, perguntas como \"qual o valor?\" ficavam horas sem resposta, e cada uma pedia consultar o sistema.",
+      "solucao": "O robô de WhatsApp lê os imóveis do sistema por API, envia a mensagem oficial com formulário e organiza as respostas para conferência. O do Instagram interpreta o comentário, consulta a ficha do imóvel e escreve a resposta; uma pessoa aprova antes de sair.",
+      "destaques": [
+        "Envio pelo canal oficial da Meta, com modelo aprovado e formulário (Flow)",
+        "Lotes com pausa, intervalo entre mensagens, horário permitido e trava contra envio duplicado",
+        "Respostas agrupadas por telefone e comparadas com o cadastro",
+        "IA local: os comentários não saem do computador da loja",
+        "Regras fora do modelo: valores altos só no Direct, nunca inventar dado",
+        "Feedback refaz o rascunho e as melhores respostas viram exemplo"
+      ],
+      "tecnologias": [
+        "Node.js",
+        "WhatsApp Cloud API",
+        "Instagram Graph API",
+        "Webhooks",
+        "IA local (LLM)",
+        "Postgres",
+        "SQLite",
+        "Cloudflare"
+      ],
+      "resultados": [],
+      "nota": "Demonstração: nenhuma mensagem é enviada. Use o seletor no topo para trocar de robô.",
+      "icone": ""
+    },
+    {
+      "id": "captacao",
+      "titulo": "Mapa e ranking de captações",
+      "subtitulo": "Da rua entregue ao corretor até o ranking",
+      "categorias": [
+        "dados",
+        "sistemas"
+      ],
+      "status": "no-ar",
+      "ano": "2026",
+      "papel": "Ideia, desenvolvimento e implantação",
+      "demo": "https://captacoes-orla-demo.pages.dev/",
+      "capa": "/img/captacao/2.jpg",
+      "imagens": [
+        "/img/captacao/1.jpg",
+        "/img/captacao/2.jpg",
+        "/img/captacao/5.jpg",
+        "/img/captacao/3.jpg",
+        "/img/captacao/4.jpg"
+      ],
+      "celular": [
+        "/img/captacao/m1.jpg",
+        "/img/captacao/m2.jpg"
+      ],
+      "resumo": "A gestão entrega ruas inteiras aos corretores por link, acompanha as visitas prédio a prédio e vê as oportunidades virarem captação no ranking da equipe.",
+      "problema": "A lista de captação era controlada no papel e o ranking dependia de contagem manual, com dúvida sobre parcerias e imóveis reativados.",
+      "solucao": "Um mapa de ruas com link próprio para cada corretor, sem senha, e um ranking que lê o histórico do sistema de imóveis: conta a primeira ativação, divide parcerias em partes iguais e manda casos incompletos para conferência.",
+      "destaques": [
+        "Mapa com ruas entregues, a confirmar e livres; nada de rastrear a pessoa",
+        "Link do corretor: visitas, zelador, unidades e prédios novos encontrados em campo",
+        "Ranking por semana, mês e ano com divisão exata de parcerias",
+        "Captação gravada é permanente: venda ou reativação não apagam nem duplicam",
+        "Conferência manual com travas: data futura não entra, registro não é sobrescrito",
+        "Exportação de planilha e importação diária automática"
+      ],
+      "tecnologias": [
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "Durable Objects",
+        "MapLibre GL",
+        "API REST",
+        "Vite",
+        "Testes automatizados"
+      ],
+      "resultados": [],
+      "nota": "Demonstração com mapa ilustrativo e dados fictícios. Teste o botão “Link do corretor” no topo.",
+      "icone": ""
+    },
+    {
+      "id": "conveniencia",
+      "titulo": "App para conveniências e adegas",
+      "subtitulo": "Em construção",
+      "categorias": [
+        "apps"
+      ],
+      "status": "em-breve",
+      "ano": "2026",
+      "papel": "",
+      "demo": "",
+      "capa": "",
+      "icone": "🛒",
+      "imagens": [],
+      "resumo": "Em breve por aqui.",
+      "problema": "",
+      "solucao": "",
+      "destaques": [],
+      "tecnologias": [],
+      "resultados": [],
+      "celular": [],
+      "nota": ""
+    },
+    {
+      "id": "escritorio-ia",
+      "titulo": "Escritório virtual de IA",
+      "subtitulo": "Em construção",
+      "categorias": [
+        "ia"
+      ],
+      "status": "em-breve",
+      "ano": "2026",
+      "papel": "",
+      "demo": "",
+      "capa": "",
+      "icone": "🤖",
+      "imagens": [],
+      "resumo": "Em breve por aqui.",
+      "problema": "",
+      "solucao": "",
+      "destaques": [],
+      "tecnologias": [],
+      "resultados": [],
+      "celular": [],
+      "nota": ""
+    }
+  ]
+}

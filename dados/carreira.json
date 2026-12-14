@@ -1,0 +1,83 @@
+{
+  "experiencia": [
+    {
+      "quando": "2025 – 2026",
+      "onde": "Imobiliária no Guarujá",
+      "cargo": "Responsável por TI e apoio à gestão",
+      "texto": "Criei os sistemas internos, os robôs de atendimento e as integrações com CRM, WhatsApp e Instagram. Antes, auxiliar de escritório na mesma empresa."
+    },
+    {
+      "quando": "2022 – 2023",
+      "onde": "Inmetrics",
+      "cargo": "QA Jr · cliente Santander",
+      "texto": "Testes de sistemas bancários."
+    },
+    {
+      "quando": "2018 – 2021",
+      "onde": "Connect Manutenções · RE/MAX",
+      "cargo": "Sócio-proprietário e corretor de imóveis",
+      "texto": "Gestão do próprio negócio e, em paralelo, vendas de imóveis."
+    },
+    {
+      "quando": "2016 – 2017",
+      "onde": "Headway",
+      "cargo": "Líder de projetos de QA · Porto Seguro",
+      "texto": "Liderança de equipe de 3 pessoas em projetos de teste."
+    },
+    {
+      "quando": "2014 – 2016",
+      "onde": "FCamara",
+      "cargo": "Analista de testes pleno · Libra Terminais",
+      "texto": "Testes de sistemas de operação portuária."
+    },
+    {
+      "quando": "2011 – 2014",
+      "onde": "Headway",
+      "cargo": "QA · Porto Seguro Saúde · Dev Jr na Nextel",
+      "texto": "Início de carreira em desenvolvimento (DOC1) e qualidade de software."
+    }
+  ],
+  "competencias": [
+    {
+      "grupo": "Construção",
+      "itens": [
+        "JavaScript",
+        "Node.js",
+        "Python",
+        "HTML e CSS",
+        "SQL e Oracle",
+        "Desenvolvimento com IA (Claude e ChatGPT)"
+      ]
+    },
+    {
+      "grupo": "Integração",
+      "itens": [
+        "APIs REST",
+        "Webhooks",
+        "WhatsApp Cloud API",
+        "Instagram Graph API",
+        "CRMs imobiliários"
+      ]
+    },
+    {
+      "grupo": "Infraestrutura",
+      "itens": [
+        "Cloudflare Pages e Workers",
+        "Cloudflare D1",
+        "Supabase",
+        "PWA"
+      ]
+    },
+    {
+      "grupo": "Qualidade",
+      "itens": [
+        "Planejamento de testes",
+        "ALM",
+        "TestLink",
+        "Mantis",
+        "Jira",
+        "Scrum"
+      ]
+    }
+  ]
+}

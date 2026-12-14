@@ -1,0 +1,131 @@
+# ================================================================
+# Painel do portfólio (Sveltia CMS)
+# Cada vez que você salva no painel, ele faz um commit no GitHub
+# e o Cloudflare publica a nova versão sozinho.
+# ================================================================
+backend:
+  name: github
+  repo: marinhowww/portfolio
+  branch: main
+  # Só preencha se for usar o botão "Entrar com GitHub" (passo opcional
+  # do Worker). Para entrar com token, deixe esta linha comentada.
+  # base_url: https://sveltia-cms-auth.SEU-SUBDOMINIO.workers.dev
+
+media_folder: img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: conteudo
+    label: Portfólio
+    editor:
+      preview: false
+    files:
+      # ---------------------------------------------------- PROJETOS
+      - name: projetos
+        label: Projetos
+        file: dados/projetos.json
+        format: json
+        fields:
+          - name: projetos
+            label: Projetos
+            label_singular: Projeto
+            widget: list
+            summary: "{{fields.titulo}} · {{fields.status}}"
+            collapsed: true
+            hint: Arraste para mudar a ordem em que aparecem no site.
+            fields:
+              - {name: titulo, label: Título, widget: string}
+              - {name: id, label: Identificador do link, widget: string, pattern: ['^[a-z0-9-]+$', 'Só letras minúsculas, números e hífen'], hint: 'Vira o endereço do caso: /#/projeto/identificador. Ex.: adega-app'}
+              - {name: subtitulo, label: Subtítulo, widget: string}
+              - name: status
+                label: Status
+                widget: select
+                default: em-breve
+                options:
+                  - {label: 'Demo no ar', value: no-ar}
+                  - {label: 'Em breve', value: em-breve}
+              - name: categorias
+                label: Categorias
+                widget: select
+                multiple: true
+                options:
+                  - {label: 'Sistemas internos', value: sistemas}
+                  - {label: 'Robôs e IA', value: ia}
+                  - {label: 'Dados e mapas', value: dados}
+                  - {label: 'Apps', value: apps}
+              - {name: ano, label: Ano, widget: string, required: false}
+              - {name: papel, label: Seu papel, widget: string, required: false}
+              - {name: demo, label: Link da demo, widget: string, required: false, hint: 'Endereço completo, começando com https://'}
+              - {name: resumo, label: Resumo (aparece no card), widget: text}
+              - {name: capa, label: Imagem de capa, widget: image, required: false}
+              - {name: imagens, label: Galeria (computador), label_singular: Imagem, widget: list, required: false, field: {name: imagem, label: Imagem, widget: image}}
+              - {name: celular, label: Prints de celular, label_singular: Print, widget: list, required: false, field: {name: imagem, label: Imagem, widget: image}}
+              - {name: icone, label: Ícone (só para "Em breve"), widget: string, required: false, hint: 'Um emoji, ex.: 🛒'}
+              - {name: problema, label: O problema, widget: text, required: false}
+              - {name: solucao, label: A solução, widget: text, required: false}
+              - {name: destaques, label: Destaques, label_singular: Destaque, widget: list, required: false, field: {name: item, label: Destaque, widget: string}}
+              - {name: tecnologias, label: Tecnologias, label_singular: Tecnologia, widget: list, required: false, field: {name: item, label: Tecnologia, widget: string}}
+              - {name: resultados, label: Resultados, label_singular: Resultado, widget: list, required: false, hint: 'Números reais pesam muito. Ex.: 12 pessoas usando todo dia.', field: {name: item, label: Resultado, widget: string}}
+              - {name: nota, label: Aviso na aba "Testar aqui", widget: string, required: false}
+
+      # ------------------------------------------------------ PERFIL
+      - name: perfil
+        label: Perfil e contato
+        file: dados/perfil.json
+        format: json
+        fields:
+          - {name: nome, label: Nome completo, widget: string}
+          - {name: apelido, label: Apelido, widget: string, required: false}
+          - {name: titulo, label: Título, widget: string}
+          - {name: frases, label: Frases que se digitam no topo, label_singular: Frase, widget: list, hint: 'Completam "Eu crio ..."', field: {name: frase, label: Frase, widget: string}}
+          - {name: resumo, label: Resumo, widget: text}
+          - {name: local, label: Local e modelo de trabalho, widget: string}
+          - {name: email, label: E-mail, widget: string}
+          - {name: whatsapp, label: WhatsApp (só números, com 55 e DDD), widget: string, pattern: ['^[0-9]+$', 'Só números']}
+          - {name: whatsappTexto, label: Mensagem pronta do WhatsApp, widget: string, required: false}
+          - {name: linkedin, label: Link do LinkedIn, widget: string, required: false}
+          - {name: github, label: Link do GitHub, widget: string, required: false}
+          - {name: curriculo, label: Currículo em PDF, widget: file, required: false, hint: 'O botão só aparece se o arquivo existir.'}
+          - name: numeros
+            label: Números do topo
+            label_singular: Número
+            widget: list
+            summary: "{{fields.numero}} {{fields.texto}}"
+            hint: 'Use auto no número para contar sozinho os projetos com demo no ar.'
+            fields:
+              - {name: numero, label: Número, widget: string}
+              - {name: texto, label: Texto, widget: string}
+          - name: categorias
+            label: Nomes das categorias (filtros)
+            label_singular: Categoria
+            widget: list
+            summary: "{{fields.nome}}"
+            hint: 'Se criar uma categoria nova aqui, peça para incluí-la também nas opções do projeto.'
+            fields:
+              - {name: id, label: Identificador, widget: string}
+              - {name: nome, label: Nome no site, widget: string}
+
+      # ---------------------------------------------------- CARREIRA
+      - name: carreira
+        label: Experiência e competências
+        file: dados/carreira.json
+        format: json
+        fields:
+          - name: experiencia
+            label: Experiência
+            label_singular: Experiência
+            widget: list
+            summary: "{{fields.quando}} · {{fields.cargo}}"
+            fields:
+              - {name: quando, label: Período, widget: string}
+              - {name: cargo, label: Cargo, widget: string}
+              - {name: onde, label: Empresa, widget: string}
+              - {name: texto, label: Descrição, widget: text}
+          - name: competencias
+            label: Competências
+            label_singular: Grupo
+            widget: list
+            summary: "{{fields.grupo}}"
+            fields:
+              - {name: grupo, label: Grupo, widget: string}
+              - {name: itens, label: Itens, label_singular: Item, widget: list, field: {name: item, label: Item, widget: string}}

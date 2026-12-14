@@ -1,0 +1,56 @@
+{
+  "nome": "Mário Sérgio Rodrigues Junior",
+  "apelido": "Marinho",
+  "titulo": "Automações, robôs com IA e sistemas internos",
+  "frases": [
+    "sistemas internos",
+    "robôs de WhatsApp",
+    "atendimento com IA",
+    "painéis de dados",
+    "integrações por API"
+  ],
+  "resumo": "Painéis de operação, robôs de atendimento e integrações entre sistemas, feitos para a rotina real de quem usa. Venho da qualidade de software, testando sistemas de banco, seguradora e telecom, então construo pensando em como as coisas quebram.",
+  "local": "Guarujá, SP · remoto ou híbrido",
+  "email": "maariojunioor2@gmail.com",
+  "whatsapp": "5513981662581",
+  "whatsappTexto": "Oi, Mário! Vi seu portfólio e queria conversar.",
+  "linkedin": "",
+  "github": "",
+  "curriculo": "curriculo.pdf",
+  "numeros": [
+    {
+      "numero": "15",
+      "texto": "anos em tecnologia"
+    },
+    {
+      "numero": "auto",
+      "texto": "projetos com demonstração no ar"
+    },
+    {
+      "numero": "4",
+      "texto": "grandes clientes atendidos em QA"
+    },
+    {
+      "numero": "EN",
+      "texto": "inglês avançado"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "sistemas",
+      "nome": "Sistemas internos"
+    },
+    {
+      "id": "ia",
+      "nome": "Robôs e IA"
+    },
+    {
+      "id": "dados",
+      "nome": "Dados e mapas"
+    },
+    {
+      "id": "apps",
+      "nome": "Apps"
+    }
+  ]
+}

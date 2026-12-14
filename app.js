@@ -1,7 +1,10 @@
-/* Portfólio · comportamento. O conteúdo fica em projetos.js. */
-(function(){
+/* Portfólio · comportamento. O conteúdo fica na pasta dados/ e é editado pelo painel em /admin. */
+(async function(){
   'use strict';
-  const P=window.PERFIL,PR=window.PROJETOS,CAT=window.CATEGORIAS;
+  const get=f=>fetch(`dados/${f}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+  let perfil,proj,carr;
+  try{[perfil,proj,carr]=await Promise.all([get('perfil'),get('projetos'),get('carreira')])}catch(e){document.getElementById('grid').innerHTML='<p>Não foi possível carregar o conteúdo. Recarregue a página.</p>';return}
+  const P=perfil,PR=(proj.projetos||[]).map(p=>({categorias:[],imagens:[],celular:[],destaques:[],tecnologias:[],resultados:[],...p})),CAT=[['todos','Todos'],...(P.categorias||[]).map(c=>[c.id,c.nome])];
   const $=s=>document.querySelector(s);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const wa=`https://wa.me/${P.whatsapp}?text=${encodeURIComponent(P.whatsappTexto||'')}`;
@@ -18,7 +21,7 @@
   $('#ftName').textContent=`© ${new Date().getFullYear()} ${P.nome}`;
   $('#heroWa').href=wa;$('#hdTalk').href=wa;
   if(P.curriculo){fetch(P.curriculo,{method:'HEAD'}).then(r=>{if(r.ok){$('#heroCv').href=P.curriculo;$('#heroCv').hidden=false;renderContact(true)}}).catch(()=>{})}
-  $('#nums').innerHTML=P.numeros.map(([n,l],i)=>`<div class="num reveal" style="transition-delay:${i*80}ms"><strong>${esc(n==='auto'?live.length:n)}</strong><span>${esc(l)}</span></div>`).join('');
+  $('#nums').innerHTML=(P.numeros||[]).map(({numero:n,texto:l},i)=>`<div class="num reveal" style="transition-delay:${i*80}ms"><strong>${esc(n==='auto'?live.length:n)}</strong><span>${esc(l)}</span></div>`).join('');
   function renderContact(cv){
     $('#contactBtns').innerHTML=`<a class="btn accent" href="${wa}" target="_blank" rel="noopener">WhatsApp <span>→</span></a>
       <button class="btn" type="button" data-copy="${esc(P.email)}">${esc(P.email)} <span>copiar</span></button>
@@ -40,7 +43,7 @@
 
   /* ---------- pilha de prints no topo ---------- */
   const stack=$('#stack');
-  stack.innerHTML=live.slice(0,3).map(p=>`<div class="shot" data-open="${p.id}"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(p.capa)}" alt="" loading="eager"><span class="lbl">${esc(p.titulo)}</span></div>`).join('');
+  stack.innerHTML=live.filter(p=>p.capa).slice(0,3).map(p=>`<div class="shot" data-open="${p.id}"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(p.capa)}" alt="" loading="eager"><span class="lbl">${esc(p.titulo)}</span></div>`).join('');
   stack.addEventListener('mousemove',e=>{const r=stack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     [...stack.children].forEach((s,i)=>{const d=(i+1)*8,rot=[-4,3,-1][i];s.style.transform=`translate(${x*d}px,${y*d}px) rotate(${rot+x*2}deg)`})});
   stack.addEventListener('mouseleave',()=>[...stack.children].forEach(s=>s.style.transform=''));
@@ -61,8 +64,8 @@
   function applyFilter(){document.querySelectorAll('#grid .card').forEach(c=>c.classList.toggle('hide',filter!=='todos'&&!c.dataset.cats.split(' ').includes(filter)))}
 
   /* ---------- experiência e competências ---------- */
-  $('#tl').innerHTML=window.EXPERIENCIA.map(x=>`<li class="reveal"><span class="when">${esc(x.quando)}</span><div><h3>${esc(x.cargo)}</h3><p class="where">${esc(x.onde)}</p><p>${esc(x.texto)}</p></div></li>`).join('');
-  $('#skills').innerHTML=window.COMPETENCIAS.map(([t,l],i)=>`<div class="skill reveal" style="transition-delay:${i*80}ms"><h3>${esc(t)}</h3><ul>${l.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
+  $('#tl').innerHTML=(carr.experiencia||[]).map(x=>`<li class="reveal"><span class="when">${esc(x.quando)}</span><div><h3>${esc(x.cargo)}</h3><p class="where">${esc(x.onde)}</p><p>${esc(x.texto)}</p></div></li>`).join('');
+  $('#skills').innerHTML=(carr.competencias||[]).map(({grupo:t,itens:l=[]},i)=>`<div class="skill reveal" style="transition-delay:${i*80}ms"><h3>${esc(t)}</h3><ul>${l.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
 
   /* ---------- página do caso ---------- */
   function openCase(id,push=true){
