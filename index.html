@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mário Sérgio Rodrigues Junior · Portfólio</title>
+<meta name="description" content="Automações, robôs com IA e sistemas internos. Projetos com demonstração ao vivo.">
+<meta property="og:title" content="Mário Sérgio Rodrigues Junior · Portfólio">
+<meta property="og:description" content="Automações, robôs com IA e sistemas internos. Projetos com demonstração ao vivo.">
+<meta property="og:image" content="img/captacao/2.jpg">
+<meta name="theme-color" content="#0c0f0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0f0e'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23c6f36b'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css?v=1">
+<script>try{const t=localStorage.getItem('pf_theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<a class="skip" href="#projetos">Pular para os projetos</a>
+<header class="hd" id="hd">
+  <a class="logo" href="#topo" aria-label="Início"><span class="mono">MJ</span><span class="logo-name" id="logoName"></span></a>
+  <nav class="hd-nav" aria-label="Seções">
+    <a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#competencias">Competências</a><a href="#contato">Contato</a>
+  </nav>
+  <div class="hd-act">
+    <button class="icon-btn" id="themeBtn" aria-label="Trocar tema claro ou escuro" title="Trocar tema"><span class="i-sun">☀</span><span class="i-moon">☾</span></button>
+    <a class="btn accent small" id="hdTalk" target="_blank" rel="noopener">Falar comigo</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="hero-txt">
+      <p class="kicker reveal" id="heroKicker"></p>
+      <h1 class="reveal">Eu crio <span class="typed" id="typed" aria-live="polite"></span><span class="caret" aria-hidden="true"></span><br><span class="h1-sub">que tiram trabalho manual da equipe.</span></h1>
+      <p class="lead reveal" id="heroLead"></p>
+      <div class="hero-cta reveal"><a class="btn accent" href="#projetos">Ver projetos</a><a class="btn" id="heroWa" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" id="heroCv" target="_blank" rel="noopener" hidden>Currículo em PDF</a></div>
+      <p class="hero-loc reveal" id="heroLoc"></p>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+  </section>
+
+  <section class="nums" id="nums" aria-label="Números"></section>
+
+  <section class="sec" id="projetos">
+    <div class="sec-head"><div><p class="kicker">Projetos</p><h2>Coisas que construí e estão no ar</h2><p class="lead">Cada projeto tem demonstração ao vivo com dados fictícios. Abra o caso para ver o problema, a solução e testar sem sair daqui.</p></div></div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar projetos"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="experiencia">
+    <div class="sec-head"><div><p class="kicker">Experiência</p><h2>De qualidade de software a criar as soluções</h2></div></div>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="sec" id="competencias">
+    <div class="sec-head"><div><p class="kicker">Competências</p><h2>Com o que eu trabalho</h2></div></div>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="sec" id="contato">
+    <div class="contact">
+      <div><p class="kicker">Contato</p><h2>Tem um processo manual aí? Vamos conversar.</h2><p class="lead">Aberto a vagas remotas ou híbridas e a projetos sob demanda.</p></div>
+      <div class="contact-btns" id="contactBtns"></div>
+    </div>
+  </section>
+</main>
+<footer class="ft"><span id="ftName"></span><span>Feito à mão, publicado no Cloudflare Pages.</span></footer>
+
+<div class="case" id="case" hidden role="dialog" aria-modal="true" aria-labelledby="caseTitle"></div>
+<div class="lightbox" id="lightbox" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="projetos.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
